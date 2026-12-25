@@ -1,6 +1,7 @@
 import numpy as np
 import random
 import math
+import matplotlib.pyplot as plt
 
 class Lattice:
     def __init__(self, L, T):
@@ -52,20 +53,37 @@ class Lattice:
         m = 1/self.N * self.lattice.sum()
         return abs(m)
     
-    def e(self): # energy per spin
+    def E(self): # total energy
         E_sum = 0
         for i in range(self.L):
             for j in range(self.L):
                 nb = self.nb([i,j])
                 for k in nb:
                     E_sum += self.lattice[i,j] * self.lattice[*k]
-        return -E_sum / (2 * self.N)
+        return -E_sum / (2)
+
+    def e(self): # energy per spin
+        return self.E() / self.N
+
     
 
 if __name__ == "__main__":
     l = Lattice(16, 5)
-    print(f"m = {l.m()}")
-    l(15000)
-    print(f"m = {l.m()}")
-    l(15000)
-    print(f"m = {l.m()}")
+    e_array = [l.e()]
+    m_array = [l.m()]
+    for i in range(2000):
+        l.sweep()
+        e_array.append(l.e())
+        m_array.append(l.m())
+
+    plt.figure(figsize = (10,6))
+    plt.plot(range(0, 2001), e_array)
+    plt.xlabel("# of sweeps")
+    plt.ylabel("e")
+
+    plt.figure(figsize = (10,6))
+    plt.plot(range(0, 2001), m_array)
+    plt.xlabel("# of sweeps")
+    plt.ylabel("abs(m)")
+
+    plt.show()
