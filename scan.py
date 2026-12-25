@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from main import Lattice
+from main_chess import Lattice
 
 
 # ---------------------------------------------------------------------------
@@ -137,12 +137,12 @@ if __name__ == "__main__":
         np.arange(2.6, 3.51, 0.1),
     ])
 
-    for L in [8, 16]:          # add 32 once the chessboard update makes sweeps faster
+    for L in [8, 16, 32, 64]:      
         result = run_scan(
             L,
             T_values,
-            n_equil=1000,      # per temperature (annealing keeps this modest)
-            n_measure=2000,    # measurements per temperature
+            n_equil=5000,      # per temperature (annealing keeps this modest)
+            n_measure=20000,    # measurements per temperature
             every=1,           # sweeps between measurements
             anneal=True,
             seed=0,
