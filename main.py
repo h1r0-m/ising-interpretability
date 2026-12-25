@@ -2,11 +2,13 @@ import numpy as np
 import random
 import math
 import matplotlib.pyplot as plt
+import statistics
 
 class Lattice:
     def __init__(self, L, T):
         self.L = L
         self.N = L ** 2
+        self.T = T
         self.lattice = np.ones((L,L))
         self.p1 = math.exp(-4/T)
         self.p2 = math.exp(-8/T)
@@ -48,10 +50,11 @@ class Lattice:
 
     # def equil(self):
 
+    def M(self): # magnetisation
+        return self.lattice.sum()
 
     def m(self): # magnetisation per spin
-        m = 1/self.N * self.lattice.sum()
-        return abs(m)
+        return self.M() / self.N
     
     def E(self): # total energy
         E_sum = 0
@@ -65,25 +68,23 @@ class Lattice:
     def e(self): # energy per spin
         return self.E() / self.N
 
+    def c(self, n_sweeps): # heat capacity
+        # this has to be called AFTER system equilibrated
+        # n_sweeps is the number of sweeps we measure for
+        E_array = []
+        E_sq_array = []
+        for i in range(n_sweeps):
+            self.sweep()
+            E = self.E()
+            E_array.append(E)
+            E_sq_array.append(E ** 2)
+
+        t1 = statistics.mean(E_sq_array)
+        t2 = statistics.mean(E_array) ** 2
+
+        return 1/self.N * ((t1 - t2) / (self.T ** 2))
+
     
 
 if __name__ == "__main__":
-    l = Lattice(16, 5)
-    e_array = [l.e()]
-    m_array = [l.m()]
-    for i in range(2000):
-        l.sweep()
-        e_array.append(l.e())
-        m_array.append(l.m())
-
-    plt.figure(figsize = (10,6))
-    plt.plot(range(0, 2001), e_array)
-    plt.xlabel("# of sweeps")
-    plt.ylabel("e")
-
-    plt.figure(figsize = (10,6))
-    plt.plot(range(0, 2001), m_array)
-    plt.xlabel("# of sweeps")
-    plt.ylabel("abs(m)")
-
-    plt.show()
+    print("yay")

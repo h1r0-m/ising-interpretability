@@ -9,7 +9,7 @@ if __name__ == "__main__":
 
     l = Lattice(L, T)
     e_array = [l.e()]
-    m_array = [l.m()]
+    m_array = [abs(l.m())]
     for i in range(n_sweeps):
         l.sweep()
         e_array.append(l.e())
