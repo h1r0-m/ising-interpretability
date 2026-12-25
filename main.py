@@ -68,23 +68,34 @@ class Lattice:
     def e(self): # energy per spin
         return self.E() / self.N
 
-    def c(self, n_sweeps): # heat capacity
+    def res(self, n_sweeps):
+        # response functions: heat capacity and magnetic susceptibility
+
         # this has to be called AFTER system equilibrated
-        # n_sweeps is the number of sweeps we measure for
+        # n_sweeps is the # of sweeps we measure for
         E_array = []
         E_sq_array = []
+        M_array = []
+        M_sq_array = []
         for i in range(n_sweeps):
             self.sweep()
             E = self.E()
+            M = self.M()
             E_array.append(E)
             E_sq_array.append(E ** 2)
+            M_array.append(abs(M))
+            M_sq_array.append(M ** 2)
 
-        t1 = statistics.mean(E_sq_array)
-        t2 = statistics.mean(E_array) ** 2
+        t1_c = statistics.mean(E_sq_array)
+        t2_c = statistics.mean(E_array) ** 2
 
-        return 1/self.N * ((t1 - t2) / (self.T ** 2))
+        t1_chi = statistics.mean(M_sq_array)
+        t2_chi = statistics.mean(M_array) ** 2
 
-    
+        c = 1/self.N * ((t1_c - t2_c) / (self.T ** 2))
+        chi = 1/self.N * ((t1_chi - t2_chi) / self.T)
+
+        return c, chi
 
 if __name__ == "__main__":
     print("yay")
