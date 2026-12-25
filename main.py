@@ -42,8 +42,9 @@ class Lattice:
         for i in range(n):
             self.step()
 
-    def sweep(self):
-        self.__call__(self.N)
+    def sweep(self, n_sweeps = 1):
+        for i in range(n_sweeps):
+            self.__call__(self.N)
 
     def __repr__(self):
         return f"{self.lattice}"

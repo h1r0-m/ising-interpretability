@@ -4,8 +4,8 @@ from main import Lattice
 if __name__ == "__main__":
     # parameters
     L = 16
-    T = 5
-    n_sweeps = 1000
+    T = 2.269
+    n_sweeps = 3000
 
     l = Lattice(L, T)
     e_array = [l.e()]
