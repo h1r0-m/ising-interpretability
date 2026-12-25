@@ -39,6 +39,9 @@ class Lattice:
         for i in range(n):
             self.step()
 
+    def sweep(self):
+        self.__call__(self.N)
+
     def __repr__(self):
         return f"{self.lattice}"
 
